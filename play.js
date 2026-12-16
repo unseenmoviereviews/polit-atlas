@@ -1,23 +1,21 @@
-function gameLink(){return '<div class="glass playlink"><div class="label">Игра на оценку · 10 уровней</div><h2>226 мест</h2><p>Получите большинство в Думе вымышленной Федерации Ладония. За каждый выигранный уровень вы получаете один балл.</p><div class="row">'+action(game.finished?'Посмотреть итог игры':game.alloc.length?'Продолжить игру →':'Начать игру →','openGame()')+'<b id="gameScore">'+gameText()+'</b></div></div>'}
+function gameLink(){return '<div class="glass playlink"><div class="label">Игра на оценку · 10 уровней</div><h2>226 мест</h2><p>Получите большинство в Думе вымышленной Федерации Ладония. За каждый выигранный уровень вы получаете один балл.</p><div class="row">'+action(game.finished?'Посмотреть итог игры':game.alloc.length?'Продолжить игру →':'Начать игру →','openGame()')+(game.finished?action('К опросу →','intro()',''):'')+'<b id="gameScore">'+gameText()+'</b></div></div>'}
 function gameText(){return 'Победы — '+game.wins+' из 10'+(game.finished?' · Оценка «'+grade(game.wins)+'»':'')}
 function openGame(){
  page.hidden=true
  $('#game').hidden=false
  $('#game').innerHTML='<div class="glass" id="arena"></div>'
- $('nav').hidden=true
+ stepNav(2)
  if(game.finished)finishGame()
  else startRound()
 }
-function returnMap(){
- $('#game').hidden=true;page.hidden=false;$('nav').hidden=false
- $('#gameScore').textContent=gameText()
- $('#gameScore').previousElementSibling.textContent=game.finished?'Посмотреть итог игры':'Продолжить игру →'
- scrollTo(0,0)
+function leaveGame(toSurvey=false){
+ $('#game').hidden=true;page.hidden=false
+ if(toSurvey&&game.finished)intro();else summaryPage()
 }
 function startRound(){
  const d=levelData(game.level)
  if(!game.alloc.length)game.alloc=d.rows.map(()=>0)
- $('#arena').innerHTML=`<div class="row"><small>ЛАДОНИЯ · ВЫБОРЫ В ДУМУ</small>${action('← К результатам','returnMap()','')}</div>
+ $('#arena').innerHTML=`<div class="row"><small>ЛАДОНИЯ · ВЫБОРЫ В ДУМУ</small>${action('← К итогам теста','leaveGame()','')}</div>
  <div class="track">${challenges.map((_,i)=>'<i class="'+(i===game.level?'current':game.results[i]?'won':'')+'">'+(i+1)+'</i>').join('')}</div>
  <h2>${game.level+1}. ${d.title}</h2>
  <div class="chamber"><div id="hall"></div><div><strong>Цель — 226 мест</strong><p>У фракции «Горизонт» уже ${d.list} мест по списку и ${d.base-d.list} в решённых округах. Нужно выиграть ещё <b>${d.need} из ${d.rows.length}</b>.</p><span style="color:#c0fa68">● Горизонт</span>　<span style="color:#ffdf80">● Спорные</span>　● Остальные</div></div>
@@ -79,6 +77,6 @@ function finishGame(){
  $('#arena').innerHTML=`<div class="label">Итог игры · ${studentName}</div><h2>${gameText()}</h2><p>Тест по тексту — ${score()} из 10. Проверок решения — ${game.tries}. Пропущено — ${10-game.wins}.</p>
  <p>В округе победа с перевесом в один голос и победа с перевесом в десять голосов дают по одному месту. Поэтому большинство мест зависит и от распределения поддержки по округам.</p>
  ${game.results.map((won,i)=>'<div class="reportrow"><b>'+(i+1)+'. '+challenges[i][0]+'</b><span>'+(won?'1 балл':'Пропуск · 0')+'</span></div>').join('')}
- <div class="good"><b>Покажите этот экран преподавателю</b><br>Проверка знаний — ${score()} / 10 · Игра — ${game.wins} / 10 · Оценка за игру «${grade(game.wins)}»</div><div class="row">${action('Вернуться к карте','returnMap()')}</div>`
+ <div class="good"><b>Покажите этот экран преподавателю</b><br>Проверка знаний — ${score()} / 10 · Игра — ${game.wins} / 10 · Оценка за игру «${grade(game.wins)}»</div><div class="row">${action('К опросу из 50 утверждений →','leaveGame(true)')}</div>`
  scrollTo(0,0)
 }
