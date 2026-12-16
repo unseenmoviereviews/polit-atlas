@@ -1,0 +1,17 @@
+#game[hidden],#page[hidden]{display:none}
+#game{--ink:#003f6c;--green:#287407}
+.chamber{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:20px;background:linear-gradient(165deg,#013760,#046699 55%,#098cb8);color:white;border:1px solid #dcffff;border-radius:20px;box-shadow:inset 0 2px 6px #fff8,0 4px 12px #135b7c44;padding:18px 24px}
+.chamber svg{width:100%;display:block}.chamber strong{font-size:clamp(24px,3vw,40px);line-height:1.2}
+.track{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0}
+.track i{font-style:normal;text-align:center;border:1px solid #98c5db;border-radius:12px;background:#e4f5ff}
+.track .won{color:white;background:linear-gradient(#71bd32,#328001)}.track .current{outline:2px solid #0076bb;color:#004b80;font-weight:700}
+.district{display:grid;grid-template-columns:1fr 1.3fr auto;gap:18px;align-items:center;border-bottom:1px solid #bad9e6;padding:14px 4px}
+.district b,.district output{display:block}.district input[type=range]{box-shadow:none;padding:0;height:24px;cursor:pointer;accent-color:#0078b9}
+.district .dial{display:flex;align-items:center;gap:8px}.dial button{padding:6px 13px;min-width:40px}.dial output{min-width:32px;text-align:center;font-weight:bold}
+.district .lead{color:var(--green)}.district .loss{color:#93400c}
+.tally{position:sticky;top:4px;z-index:8;display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;background:linear-gradient(#f9ffff,#cceeff);border:1px solid #77b9d8;box-shadow:0 2px 7px #002e5530;border-radius:12px;color:#033f6b;padding:12px;margin:12px 0}
+.playlink{border-top:4px solid #7ac233}
+.reportrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #abcada;padding:10px 0;overflow-wrap:anywhere}
+@media(max-width:700px){.chamber{grid-template-columns:1fr;gap:10px;text-align:center;padding:14px}.chamber svg{max-width:290px;margin:auto}.district{grid-template-columns:1fr auto;gap:6px}.district label{grid-row:2;grid-column:1/-1}.track i{font-size:13px}.tally{font-size:14px}.district b{font-size:15px}.dial button{padding:6px}.reportrow{flex-wrap:wrap}}
+
+nav[hidden]{display:none}#gameScore{font-size:18px}.good h3:first-letter{text-transform:uppercase}

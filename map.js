@@ -14,7 +14,7 @@ $('#plot').innerHTML=html;$('#total').textContent='Точек группы — '
 
 }
 function publication(){
- return '<div style="margin:12px 0 28px;padding:16px;border:1px solid #75b9dd;background:#fff9;border-radius:16px">'+action('Опубликовать на карте группы','showPublish()')+'<p class="compact" style="margin-top:10px">Публикация добровольная. Сначала выберите, показывать ли имя. Ваш балл и ответы остаются на устройстве.</p><div id="panel" '+(invited?'':'hidden')+'><div id="room" aria-live="polite"></div><div id="manual">'+joinForm()+'</div></div></div>'
+ return '<div id="panel"><div id="room" aria-live="polite"><p class="bad">Вы открыли сайт без приглашения. Для общей карты введите код или ссылку занятия. '+(autoDot?'При подключении точка появится автоматически без имени.':'Автопубликация отключена.')+'</p></div><div id="manual">'+joinForm()+'</div></div>'
 }
 function joinForm(){return '<form onsubmit="event.preventDefault();joinCode()"><label>Вставьте ссылку или код комнаты от преподавателя<input required id="code" autocomplete="off" placeholder="Ссылка или код комнаты"></label><p class="compact">Преподаватель открывает «Карта группы» и оставляет вкладку открытой. При подключении через WebRTC ведущему может быть виден сетевой адрес.</p>'+action('Подключиться к группе','event.preventDefault();joinCode()','')+'</form>'}
 function showPublish(){
@@ -42,8 +42,8 @@ box.innerHTML='<p>Код комнаты — <b>'+id+'</b></p><input readonly id=
 $('#url').value=url
 }else{
 let c=conn=p.connect(target,{reliable:true})
-c.on('open',()=>{if(run!==attempt)return;clearTimeout(timer);$('#manual').innerHTML='';sharing()})
-c.on('data',data=>{if(run!==attempt)return;if(data==='removed'){published=false;if(editPending){editPending=false;revise()}else sharing();return}if(data==='anon'||data==='named'){published=data;sharing();return}if(Array.isArray(data)&&data.length<=300&&data.every(valid)){group=data;draw()}})
+c.on('open',()=>{if(run!==attempt)return;clearTimeout(timer);$('#manual').innerHTML='';if(autoDot){$('#room').textContent='Публикуем точку без имени…';share(1)}else sharing()})
+c.on('data',data=>{if(run!==attempt)return;if(data==='removed'){if(!editPending)autoDot=false;published=false;if(editPending){editPending=false;revise()}else sharing();return}if(data==='anon'||data==='named'){published=data;sharing();return}if(Array.isArray(data)&&data.length<=300&&data.every(valid)){group=data;draw()}})
 c.on('close',()=>{if(peer===p)fail()})
 c.on('error',fail)
 }})
