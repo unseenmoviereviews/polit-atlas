@@ -1,0 +1,31 @@
+#campaign{padding:clamp(12px,2vw,25px)}
+#campaign .row{margin:8px 0 14px}
+#campaign h2{margin:12px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,32%);gap:16px;align-items:start}
+.atlasPane,.desk{border-radius:17px;box-shadow:0 2px 8px #00386826,inset 0 1px white;border:1px solid #93c4d9;overflow:hidden;background:#fff}
+.atlasPane{position:sticky;top:6px}
+.scoreBar{display:flex;justify-content:space-between;gap:5px;padding:11px 14px;background:linear-gradient(#267dae,#004475);color:white;font-size:16px}
+.power{height:11px;background:#6d92cd;position:relative}.power i{height:100%;display:block;background:linear-gradient(#b1ed6b,#48bf76);transition:width .55s}.power:after{content:"";position:absolute;left:50%;top:0;height:100%;border-left:2px solid white}
+#terrain{background:radial-gradient(ellipse at 40% 25%,#f0ffff,#90def6 68%,#49b7db)}
+#country{display:block;width:100%;touch-action:manipulation}
+.land{cursor:pointer;outline:none}
+.land path{stroke:#d4f8ff;stroke-width:2.5;stroke-linejoin:round;transition:filter .25s}
+.land.us path{fill:url(#us)}.land.them path{fill:url(#them)}.land.tie path{fill:url(#tie)}
+.land:hover path,.land:focus-visible path{filter:brightness(1.25)}
+.land.active path{stroke:#ffee68;stroke-width:9;filter:brightness(1.18)}.land.adjacent path{stroke:#cdff85;stroke-width:6;stroke-dasharray:6 4}
+.land text{fill:white;text-anchor:middle;paint-order:stroke;stroke:#0126445c;stroke-width:2;font-weight:600}
+.land .landName{font-size:20px}.land .seatValue{font-size:28px;font-weight:800}.land .margin{font-size:19px}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px;font-size:13px;font-weight:600;justify-content:center}
+.mapHelp,.near,.nextMoves,.turnLog{font-size:14px;line-height:1.38;color:#32566e}
+.mapHelp{padding:0 14px 8px}
+.desk{padding:14px;background:linear-gradient(145deg,#faffff,#dceffb)}
+.desk h3{margin:14px 0 5px}.desk p{margin:5px 0}.roundTag{font-weight:bold;color:#055783;font-size:18px;margin:5px 0}.opponent{background:#ffe9e6;border-radius:9px;color:#94283e;padding:6px 10px;font-weight:600}
+.nextMoves{margin-top:7px;font-size:13px}
+.modes{display:grid;gap:6px;margin:10px 0}
+.modes button{font-size:16px;padding:8px}.modes [aria-pressed=true]{background:linear-gradient(#1785bc,#004d80);color:white;border-color:#01497a;box-shadow:inset 0 2px 6px #00355766}
+.forecast{padding:9px 12px;border:1px solid #85cfc4;background:#e4faf2;border-radius:12px;font-size:14px;margin:12px 0;color:#124d48}
+.forecast strong{font-size:22px}.desk .primary{width:100%}.turnLog{padding-top:10px;margin-top:10px;border-top:1px solid #97beda}
+@media(max-width:920px){.layout{display:block}.desk{margin-top:8px}.atlasPane{position:relative;top:0}.modes{grid-template-columns:1fr 1fr}.desk .nextMoves{max-height:65px;overflow:auto}}
+@media(max-width:650px){#campaign{margin-inline:-3vw;padding:8px}.scoreBar{font-size:13px;padding:9px 7px}.key{font-size:11px;gap:3px 7px;padding:6px}.mapHelp{font-size:13px;margin:0}.desk{padding:9px}.land .landName{font-size:21px}.land .margin{font-size:21px}.modes button{font-size:14px}.desk .nextMoves{font-size:12px}.desk h3{font-size:20px;margin:6px 0}.desk .roundTag{font-size:16px}.desk .forecast{margin:6px 0}.desk p{font-size:14px}.desk .opponent{font-size:14px}}
+@media(max-width:650px) and (min-height:720px){.atlasPane{position:sticky;top:0;z-index:3}.mapHelp{display:none}.key{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.power i,.land path{transition:none}}
