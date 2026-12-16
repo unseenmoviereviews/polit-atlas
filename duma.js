@@ -13,19 +13,6 @@ const challenges=[
 const districts=['Озёрный','Северный','Речной','Заводской','Степной','Горный','Центральный','Портовый','Лесной','Пригородный']
 const game={level:0,wins:0,tries:0,finished:false,alloc:[],checked:false}
 function grade(w){return w>=9?5:w>=7?4:w>=5?3:2}
-function chamber(seats,unknown){
- let dots='',i=0
- for(let r=0;r<10;r++){
-  const count=27+4*r
-  for(let j=0;j<count;j++){
-   const a=Math.PI*(1-j/(count-1)),radius=94+13*r
-   const x=224+radius*Math.cos(a),y=224-radius*Math.sin(a)
-   dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.5" fill="'+(i<seats?'#abef50':i<seats+unknown?'#ffd35c':'#89c2e5')+'"/>'
-   i++
-  }
- }
- return '<svg viewBox="0 0 448 238" aria-label="Распределение 450 мест" role="img">'+dots+'<text x="224" y="193" fill="white" text-anchor="middle" font-size="38" font-weight="bold">'+seats+'</text><text x="224" y="221" fill="white" text-anchor="middle" font-size="16">из 450</text></svg>'
-}
 function levelData(l){
  const [title,need,costs,budget,tip]=challenges[l]
  const list=106+(l*7)%16,base=226-need

@@ -1,0 +1,24 @@
+.elections{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;gap:18px}
+#board{position:sticky;top:8px;z-index:7}
+#board .chamber{display:grid;grid-template-columns:1fr;gap:13px;padding:15px;background:radial-gradient(ellipse at 50% 10%,#168ed3,#003567 68%,#006398)}
+#hall{position:relative}#hall svg{max-width:430px;margin:auto}
+.chair,#seatNumber{transform-box:fill-box;transform-origin:center}
+.chair{fill:var(--c);transition:fill .36s,stroke .25s;animation:appear .42s var(--delay) backwards}
+.chair[id]{cursor:pointer}.chair.chosen{stroke:white;stroke-width:2;filter:drop-shadow(0 0 4px white)}
+.green{--c:#a9ee48}.blue{--c:#6dc2ff}.amber{--c:#ffbd3d}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;text-align:center}
+.part b{display:block;font-size:22px;color:var(--c);font-variant-numeric:tabular-nums}
+#threshold{grid-column:1/-1;padding:4px;background:#00294d77;border-radius:12px}
+#board .delta{position:absolute;top:42%;left:50%;transform:translateX(-50%);color:#ffed94;text-shadow:0 2px 6px #003;animation:floatUp .9s forwards;pointer-events:none}
+.picks,.liveVote{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.picks button{background:linear-gradient(#fff8,transparent 60%),var(--c);border:1px solid #fff9;font-weight:bold;padding:0;border-radius:50%;color:#053354;width:32px;height:32px;transition:background-color .25s}
+.picks button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+.liveVote{text-align:center;justify-content:space-between;flex-wrap:nowrap}.liveVote>div{flex:1}.liveVote button{font-size:24px;font-weight:bold;padding:3px 14px}.liveVote span{font-size:14px}
+.race{height:9px;position:relative;margin:4px 0;background:#5aaff4;box-shadow:inset 0 1px 3px #024;border-radius:10px;overflow:hidden}.race i{display:block;height:100%;background:linear-gradient(#dfff7d,#73c820);transition:width .32s ease}.race:after{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;background:white}
+.elections .district{transition:background .3s,box-shadow .3s;grid-template-columns:1fr auto;gap:6px 10px;padding:10px;border-radius:12px}.elections label{grid-column:1/-1;grid-row:2}.district.focusDistrict{background:#b8e8ff88;box-shadow:inset 4px 0 #108ecc}.district.wonSeat{background:#cdf69888;box-shadow:inset 4px 0 #67b126}
+#board .tally{position:static;margin:5px 0;gap:4px;font-size:15px}#board .tally span{display:none}
+@keyframes appear{from{opacity:0;transform:scale(.1) translateY(12px)}to{opacity:1;transform:scale(1)}}
+@keyframes floatUp{to{opacity:0;transform:translate(-50%,-42px)}}
+@media(max-width:940px){.elections{display:block}#board .chamber{grid-template-columns:1.3fr 1fr;gap:6px;padding:10px}#hall svg{max-height:145px}.legend{grid-template-columns:1fr;line-height:1.35}.part{display:flex;justify-content:space-between;align-items:center}.part b{font-size:15px}#threshold{font-size:12px}.picks{gap:5px}.picks button{width:27px;height:27px;font-size:13px}.liveVote{font-size:14px}.liveVote span{font-size:12px}#board{top:1px}#board .tally{padding:6px;font-size:13px}.district{scroll-margin-top:330px}}
+@media(max-height:630px){#board{position:static}}
+@media(prefers-reduced-motion:reduce){#board *,.elections .district{animation:none;transition:none}}
